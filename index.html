@@ -39,12 +39,13 @@
         }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
 
-        /* Camera Preview Vandiep */
+        /* Camera Preview - Đã chỉnh rộng hơn và rõ hơn */
         #camera-preview {
             position: absolute; top: 15px; right: 15px;
-            width: 120px; height: 90px;
-            border: 2px solid rgba(255,0,0,0.5); 
-            transform: scaleX(-1); opacity: 0.6; border-radius: 8px;
+            width: 240px; height: 180px;
+            border: 2px solid rgba(255,0,0,0.6); 
+            transform: scaleX(-1); opacity: 0.85; border-radius: 8px;
+            object-fit: cover;
         }
         
         /* Vandiep */
@@ -80,7 +81,8 @@
 
     <div id="canvas-container"></div>
     <video class="input_video" style="display:none"></video>
-    <canvas id="camera-preview"></canvas>
+    <!-- Đã thêm width và height khớp với độ phân giải camera -->
+    <canvas id="camera-preview" width="320" height="240"></canvas>
 
     <script>
         // ==========================================
@@ -486,7 +488,9 @@
             hands.setOptions({ maxNumHands: 2, modelComplexity: 1, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
 
             hands.onResults(results => {
-                ctx.clearRect(0,0,100,75); ctx.drawImage(results.image, 0, 0, 100, 75);
+                // Đã sửa để vẽ kín toàn bộ khung canvas thay vì 100x75
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(results.image, 0, 0, canvas.width, canvas.height);
 
                 // --- Hand Logic  ---
                 if (results.multiHandLandmarks.length === 2) {
